@@ -116,13 +116,13 @@ Here is an example:
                   "es-ES":"..."
                }
             },
-            { 
+            {
                "type":"url",
-               "description":{ 
+               "description":{
                   "en-US":"Foo must be a valid URL",
                   "es-ES":"..."
                }
-            },
+            }
          ]
       }
    },
