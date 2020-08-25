@@ -115,7 +115,14 @@ Here is an example:
                   "en-US":"Foo must not be more than 10 characters",
                   "es-ES":"..."
                }
-            }
+            },
+            { 
+               "type":"url",
+               "description":{ 
+                  "en-US":"Foo must be a valid URL",
+                  "es-ES":"..."
+               }
+            },
          ]
       }
    },
