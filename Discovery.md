@@ -138,8 +138,24 @@ Here is an example:
             }
          },
          "pollable":false,
+         "pre_hire_capable": false,
+         "post_hire_capable": true,
          "endpoint":{ 
             "href":"https://weather-connector.acme.com/cards/requests"
+         }
+      },
+      "botDiscovery": {
+         "pre_hire_capable": true,
+         "post_hire_capable": true,
+         "endpoint": {
+            "href": "https://connector.acme.com/bot-discovery"
+         },
+         "supported_workflows": {
+            "vmw_FILE_GENERAL_TICKET": {
+               "label": {
+                 "en-US": "File a ticket"
+               }
+            }
          }
       }
    }
@@ -157,9 +173,13 @@ The `config` object describes the config properties to prompt an admin for when 
 
 The `object_types` describes the object types supported by this connector.
 
-Each object type has a name, some fields, an endpoint and optionally defines if it is pollable. Additionally it could contain a doc link and a metadata property. The name identifies the object type, while the optional doc link should point to a schema so that consumers of these objects know how to parse them. The endpoint is a URL to which Mobile Flows Server will post object requests.
+Each object type has a name, some fields, an endpoint and optionally defines a few more properties. Additionally it could contain a doc link and a metadata property. The name identifies the object type, while the optional doc link should point to a schema so that consumers of these objects know how to parse them. The endpoint is a URL to which Mobile Flows Server will post object requests.
 
 A pollable object type can be registered for polling with Mobile Flows.  Pollable object types should not require tokens.
+
+The pre_hire_capable and post_hire_capable properties can be used to indicate the user type capabilities of the object type. For example, if the object type is applicable only for post hire users, then set 'pre_hire_capable' to false and 'post_hire_capable' to true.
+
+Object type 'botDiscovery' is for describing chatbot workflows. It should have the property 'supported_workflows' that mentions all the supported chatbot workflows against the workflow id.
 
 The `fields` object is telling what to pass for the `tokens` in an object request. In the example above, "card" object is requesting `zip`, which will be extracted from some text using the supplied regular expression.
 The action `report_rain_status` requests a field input `user_zip`, which client app would be providing from its environment variables. As long as the target client app understands it, connector can describe and expect any environmental variables. 
